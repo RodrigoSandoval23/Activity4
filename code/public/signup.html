@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LuxeParts - Sign Up</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <h2>LuxeParts Registration</h2>
+      <form id="signupForm">
+        <div class="form-group">
+          <input type="text" id="name" placeholder="Full Name" required />
+        </div>
+
+        <div class="form-group">
+          <input type="tel" id="phone" placeholder="Phone Number" required />
+        </div>
+        <div class="form-group">
+          <input
+            type="email"
+            id="email"
+            placeholder="Professional Email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm Password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primary">Create Account</button>
+        <button
+          type="button"
+          class="btn-secondary"
+          onclick="window.location.href = 'login.html'"
+        >
+          Existing Employee? Sign In
+        </button>
+      </form>
+    </div>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

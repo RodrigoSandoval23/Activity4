@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LuxeParts - Reportes Ejecutivos</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/reports.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="logo"><i class="fa-solid fa-car-side"></i> LuxeParts</div>
+        <nav class="nav-menu">
+          <a href="dashboard.html"
+            ><i class="fa-solid fa-border-all"></i> Dashboard</a
+          >
+          <a href="pos.html"
+            ><i class="fa-solid fa-cash-register"></i> Punto de Venta</a
+          >
+          <a href="inventory.html"
+            ><i class="fa-solid fa-box-open"></i> Inventario</a
+          >
+          <a href="reports.html" class="active"
+            ><i class="fa-solid fa-file-invoice"></i> Reportes</a
+          >
+        </nav>
+        <button id="logoutBtn" class="logout-btn">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Salir
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1>Análisis y Reportes</h1>
+        </header>
+
+        <div class="card glass-effect reports-container" id="reportCard">
+          <div class="reports-header">
+            <h2>Rendimiento Financiero e Inventario</h2>
+          </div>
+
+          <div class="reports-controls">
+            <div class="control-group">
+              <label>Período de Análisis:</label>
+              <select id="dateRange" class="dark-select">
+                <option value="7">Últimos 7 Días</option>
+                <option value="30" selected>Últimos 30 Días</option>
+                <option value="90">Últimos 90 Días</option>
+                <option value="365">Último Año Fiscal</option>
+              </select>
+            </div>
+            <button id="generateBtn" class="btn-gold-outline">
+              <i class="fa-solid fa-rotate"></i> Actualizar Datos
+            </button>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-box glass-panel">
+              <h3>Ingresos por Marca de Vehículo</h3>
+              <div class="canvas-wrapper">
+                <canvas id="brandChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-box glass-panel">
+              <h3>Distribución de Mercado (Taller vs Público)</h3>
+              <div class="canvas-wrapper">
+                <canvas id="roleChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-section glass-panel">
+            <h3>Resumen de Operaciones</h3>
+            <table class="summary-table">
+              <tbody>
+                <tr>
+                  <td>Total Ingresos Brutos:</td>
+                  <td id="valTotalVentas" class="text-right fw-gold">$0.00</td>
+                </tr>
+                <tr>
+                  <td>Transacciones (Tickets):</td>
+                  <td id="valTotalTickets" class="text-right text-silver">0</td>
+                </tr>
+                <tr>
+                  <td>Ticket Promedio:</td>
+                  <td id="valTicketPromedio" class="text-right text-silver">
+                    $0.00
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="actions-footer">
+            <button id="downloadPdfBtn" class="btn-gold">
+              <i class="fa-solid fa-file-pdf"></i> Exportar Informe VIP (PDF)
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="js/reports.js"></script>
+  </body>
+</html>

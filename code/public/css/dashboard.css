@@ -1,0 +1,337 @@
+/**
+ * LuxeParts Dashboard Stylesheet
+ * Theme: Midnight & Silver with Gold Accents
+ */
+
+:root {
+  --primary-gold: #c5a059;
+  --deep-charcoal: #111111;
+  --sidebar-bg: #1a1a1a;
+  --card-bg: rgba(26, 26, 26, 0.7);
+  --text-main: #e2e8f0;
+  --text-muted: #8e9bb0;
+  --danger: #ff4d4d;
+  --danger-bg: rgba(255, 77, 77, 0.1);
+  --success: #4ade80;
+  --border-subtle: rgba(197, 160, 89, 0.2); /* Faint gold borders */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background-color: var(--deep-charcoal);
+  color: var(--text-main);
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  width: 260px;
+  background-color: var(--sidebar-bg);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+  transition: transform 0.3s ease;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--primary-gold);
+  margin-bottom: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  background-color: rgba(197, 160, 89, 0.1);
+  color: var(--primary-gold);
+  border-left: 3px solid var(--primary-gold);
+}
+
+.logout-btn {
+  margin-top: auto;
+  padding: 1rem;
+  background: none;
+  border: 1px solid rgba(255, 77, 77, 0.3);
+  border-radius: 6px;
+  color: var(--danger);
+  cursor: pointer;
+  text-align: center;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: var(--danger-bg);
+}
+
+/* --- Main Content --- */
+.main-content {
+  flex: 1;
+  padding: 2.5rem;
+  overflow-x: hidden;
+  background-image: radial-gradient(
+    circle at top right,
+    rgba(197, 160, 89, 0.03),
+    transparent 40%
+  );
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  gap: 15px;
+}
+
+.topbar h1 {
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--primary-gold);
+}
+
+/* --- Cards & Glassmorphism --- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 1.8rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.card h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.value {
+  font-size: 2.2rem;
+  font-weight: 300;
+}
+
+.text-gold {
+  color: var(--primary-gold);
+}
+
+.value.alert-text {
+  background: var(--danger-bg);
+  color: var(--danger);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 77, 77, 0.2);
+  display: inline-block;
+  font-size: 1.25rem;
+}
+
+.text-md {
+  font-size: 1.5rem;
+  color: var(--text-main);
+}
+.trend {
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+.trend.positive {
+  color: var(--success);
+}
+.sub-text {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+/* --- Bottom Grid (Chart & Table) --- */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.chart-container {
+  position: relative;
+  height: 380px;
+}
+
+.transaction-list {
+  list-style: none;
+}
+.transaction-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.95rem;
+}
+
+.transaction-list li:last-child {
+  border-bottom: none;
+}
+.loading-text {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    height: 100vh;
+  }
+  .sidebar.active {
+    left: 0;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .main-content {
+    padding: 1.5rem;
+  }
+}
+
+/* --- Premium Modal Forms & Inputs --- */
+
+/* The container for labels and inputs */
+.input-group {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+/* Sleek silver labels */
+.input-group label {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--text-muted); /* Use the silver color defined previously */
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* Modern "Glass" Inputs */
+.modal-input {
+  width: 100%;
+  padding: 1rem;
+  /* Semi-transparent dark background */
+  background: rgba(255, 255, 255, 0.05);
+  /* Subtle border that gets brighter on focus */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--text-main); /* White/Light Gray text */
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+/* Input Focus State - The Gold Glow */
+.modal-input:focus {
+  outline: none;
+  border-color: var(--primary-gold);
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 15px rgba(197, 160, 89, 0.2); /* Soft gold glow */
+}
+
+/* Styling for Select dropdowns to match */
+select.modal-input {
+  appearance: none; /* Removes default browser arrow */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27292.4%27%20height%3D%27292.4%27%3E%3Cpath%20fill%3D%27%23c5a059%27%20d%3D%27M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-13%205.4A17.6%2017.6%200%200%200%200%2087.2c0%205%201.8%209.3%205.4%2013l128%20128c3.6%203.6%208%205.4%2013%205.4s9.3-1.8%2013-5.4l128-128c3.6-3.6%205.4-8%205.4-13%200-5-1.8-9.3-5.4-13z%27%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.8rem;
+  cursor: pointer;
+}
+select.modal-input option {
+  background-color: var(--sidebar-bg); /* Ensures dropdown options are dark */
+  color: var(--text-main);
+}
+
+/* --- Premium Buttons --- */
+.btn-premium-gold {
+  background: linear-gradient(135deg, #c5a059 0%, #a4813f 100%);
+  color: #1a1a1a; /* Dark text for contrast */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%; /* Default to full width in small modals */
+  font-size: 1rem;
+}
+
+.btn-premium-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(197, 160, 89, 0.5);
+  background: linear-gradient(135deg, #d4b372 0%, #b5924f 100%);
+}
+
+/* Center action buttons in larger modals */
+.modal-actions-centered {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* Fancy Close Button Hover */
+.close-modal:hover {
+  color: var(--primary-gold);
+  transform: rotate(90deg);
+  transition: all 0.3s ease;
+}

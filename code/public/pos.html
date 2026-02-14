@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LuxeParts - Punto de Venta</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/pos.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="logo"><i class="fa-solid fa-car-side"></i> LuxeParts</div>
+        <nav class="nav-menu">
+          <a href="dashboard.html"
+            ><i class="fa-solid fa-border-all"></i> Dashboard</a
+          >
+          <a href="pos.html" class="active"
+            ><i class="fa-solid fa-cash-register"></i> Punto de Venta</a
+          >
+          <a href="inventory.html"
+            ><i class="fa-solid fa-box-open"></i> Inventario</a
+          >
+          <a href="reports.html"
+            ><i class="fa-solid fa-file-invoice"></i> Reportes</a
+          >
+        </nav>
+        <button id="logoutBtn" class="logout-btn">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Salir
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1>Punto de Venta</h1>
+        </header>
+
+        <div class="pos-grid">
+          <div class="pos-catalog card glass-effect">
+            <div class="catalog-header">
+              <h2>Catálogo de Refacciones</h2>
+              <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input
+                  type="text"
+                  id="partSearch"
+                  placeholder="Buscar SKU, Nombre, Vehículo..."
+                  class="search-input"
+                />
+              </div>
+            </div>
+            <div class="parts-grid" id="partsGrid"></div>
+          </div>
+
+          <div class="pos-ticket card glass-effect">
+            <h2>Ticket de Venta</h2>
+
+            <div class="customer-section">
+              <label>Cliente Seleccionado:</label>
+              <div class="customer-controls">
+                <input
+                  type="text"
+                  id="customerSearch"
+                  placeholder="Buscar cliente por nombre o teléfono..."
+                  class="search-input"
+                />
+                <button
+                  class="btn-icon"
+                  id="newCustomerBtn"
+                  title="Registrar Nuevo Cliente"
+                >
+                  <i class="fa-solid fa-user-plus"></i>
+                </button>
+              </div>
+              <div id="customerSearchResults" class="dropdown-results"></div>
+
+              <div
+                id="selectedCustomerDisplay"
+                class="selected-customer hidden"
+              >
+                <div>
+                  <span id="sc-name" class="sc-name-text"></span>
+                  <span id="sc-role" class="sc-role-badge"></span>
+                </div>
+                <button
+                  class="btn-clear"
+                  id="clearCustomerBtn"
+                  title="Cambiar Cliente"
+                >
+                  <i class="fa-solid fa-times"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+              <div class="empty-cart-msg">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <p>Seleccione un cliente y agregue productos.</p>
+              </div>
+            </div>
+
+            <div class="ticket-totals">
+              <div class="total-row">
+                <span>Subtotal:</span> <span id="cartSubtotal">$0.00</span>
+              </div>
+              <div class="total-row">
+                <span>IVA (16%):</span> <span id="cartTax">$0.00</span>
+              </div>
+              <div class="total-row grand-total">
+                <span>TOTAL A PAGAR:</span>
+                <span class="text-gold" id="cartTotal">$0.00</span>
+              </div>
+            </div>
+
+            <button id="processSaleBtn" class="btn-checkout" disabled>
+              COBRAR $0.00
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="customerModal" class="modal hidden">
+      <div class="modal-content glass-effect">
+        <span class="close-modal" id="closeModalBtn">&times;</span>
+
+        <h2
+          style="
+            text-align: center;
+            letter-spacing: 2px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+          "
+        >
+          Registrar Cliente VIP
+        </h2>
+
+        <form id="newCustomerForm">
+          <div class="input-group">
+            <label for="ncName">Nombre Completo</label>
+            <input
+              type="text"
+              id="ncName"
+              placeholder="&#xf007;  Ej. Juan Pérez"
+              class="modal-input"
+              style="
+                font-family: &quot;Inter&quot;, &quot;Font Awesome 6 Free&quot;;
+                font-weight: 600;
+              "
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="ncPhone">Teléfono Móvil</label>
+            <input
+              type="tel"
+              id="ncPhone"
+              placeholder="&#xf095;  Ej. 55 1234 5678"
+              class="modal-input"
+              style="
+                font-family: &quot;Inter&quot;, &quot;Font Awesome 6 Free&quot;;
+                font-weight: 600;
+              "
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="ncEmail">Correo Electrónico</label>
+            <input
+              type="email"
+              id="ncEmail"
+              placeholder="&#xf0e0;  ejemplo@email.com"
+              class="modal-input"
+              style="
+                font-family: &quot;Inter&quot;, &quot;Font Awesome 6 Free&quot;;
+                font-weight: 600;
+              "
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="ncRole">Tipo de Cliente (Tarifa)</label>
+            <select id="ncRole" required class="modal-input">
+              <option value="General Public">Público General</option>
+              <option value="Workshop">Taller Mecánico (Precio Mayoreo)</option>
+            </select>
+          </div>
+
+          <div style="margin-top: 2rem">
+            <button type="submit" class="btn-premium-gold">
+              <i class="fa-solid fa-user-check"></i> Guardar Cliente
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/pos.js"></script>
+  </body>
+</html>

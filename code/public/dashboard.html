@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LuxeParts - Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="logo"><i class="fa-solid fa-car-side"></i> LuxeParts</div>
+        <nav class="nav-menu">
+          <a href="dashboard.html" class="active"
+            ><i class="fa-solid fa-border-all"></i> Dashboard</a
+          >
+          <a href="pos.html"
+            ><i class="fa-solid fa-cash-register"></i> Punto de Venta</a
+          >
+          <a href="inventory.html"
+            ><i class="fa-solid fa-box-open"></i> Inventario</a
+          >
+          <a href="reports.html"
+            ><i class="fa-solid fa-file-invoice"></i> Reportes</a
+          >
+        </nav>
+        <button id="logoutBtn" class="logout-btn">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Salir
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1>Panel de Control</h1>
+        </header>
+
+        <div class="kpi-grid">
+          <div class="card glass-effect">
+            <h3>Ventas de Hoy</h3>
+            <div class="value text-gold" id="todaySales">$0.00</div>
+            <div class="trend positive" id="salesTrend">
+              <i class="fa-solid fa-arrow-up"></i> Calculando...
+            </div>
+          </div>
+
+          <div class="card glass-effect">
+            <h3>Alertas de Stock</h3>
+            <div class="value alert-text" id="stockAlerts">
+              <i class="fa-regular fa-bell"></i> 0 Ítems Bajos
+            </div>
+          </div>
+
+          <div class="card glass-effect">
+            <h3>Refacción Más Vendida</h3>
+            <div class="value text-md" id="topPartName">Cargando...</div>
+            <div class="sub-text" id="topPartUnits">0 unidades</div>
+          </div>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="card glass-effect chart-container">
+            <h3>Resumen de Ventas (Últimos 30 Días)</h3>
+            <canvas id="salesChart"></canvas>
+          </div>
+          <div class="card glass-effect table-container">
+            <h3>Transacciones Recientes</h3>
+            <ul class="transaction-list" id="transactionList">
+              <li class="loading-text">Cargando transacciones...</li>
+            </ul>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LuxeParts - Inventario</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/inventory.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="logo"><i class="fa-solid fa-car-side"></i> LuxeParts</div>
+        <nav class="nav-menu">
+          <a href="dashboard.html"
+            ><i class="fa-solid fa-border-all"></i> Dashboard</a
+          >
+          <a href="pos.html"
+            ><i class="fa-solid fa-cash-register"></i> Punto de Venta</a
+          >
+          <a href="inventory.html" class="active"
+            ><i class="fa-solid fa-box-open"></i> Inventario</a
+          >
+          <a href="reports.html"
+            ><i class="fa-solid fa-file-invoice"></i> Reportes</a
+          >
+        </nav>
+        <button id="logoutBtn" class="logout-btn">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Salir
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1>Gestión de Inventario</h1>
+        </header>
+
+        <div class="card glass-effect inventory-container">
+          <div class="inventory-header">
+            <h2>Catálogo Maestro</h2>
+            <button id="newProductBtn" class="btn-gold">
+              <i class="fa-solid fa-plus"></i> Nueva Refacción
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <div
+              class="search-wrapper"
+              style="flex: 1; min-width: 250px; margin-bottom: 0"
+            >
+              <i class="fa-solid fa-search search-icon"></i>
+              <input
+                type="text"
+                id="searchInput"
+                class="search-input m-0"
+                placeholder="Buscar por SKU, Nombre..."
+              />
+            </div>
+
+            <div class="filter-group">
+              <select id="filterBrand" class="dark-select">
+                <option value="">Marca (Todas)</option>
+              </select>
+              <select id="filterModel" class="dark-select">
+                <option value="">Modelo (Todos)</option>
+              </select>
+              <select id="filterType" class="dark-select">
+                <option value="">Tipo (Todos)</option>
+              </select>
+              <button
+                id="resetFilters"
+                class="btn-icon"
+                title="Restablecer Filtros"
+              >
+                <i class="fa-solid fa-rotate-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Descripción de Refacción</th>
+                  <th>Compatibilidad</th>
+                  <th>Precio Público</th>
+                  <th>Precio Taller</th>
+                  <th>Stock</th>
+                  <th style="text-align: right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="productModal" class="modal hidden">
+      <div class="modal-content glass-effect modal-lg">
+        <span class="close-modal" id="closeProductModal">&times;</span>
+
+        <h2
+          id="modalTitle"
+          style="
+            text-align: center;
+            letter-spacing: 2px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+          "
+        >
+          Registrar Nueva Refacción
+        </h2>
+
+        <form id="productForm">
+          <div class="form-grid">
+            <div>
+              <div class="input-group">
+                <label>Código SKU Principal</label>
+                <input
+                  type="text"
+                  id="pSku"
+                  class="modal-input"
+                  placeholder="Ej. OIL-FIL-BMW-01"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label>Tipo de Pieza/Categoría</label>
+                <input
+                  type="text"
+                  id="pType"
+                  class="modal-input"
+                  placeholder="Ej. Filtro de Aceite"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label>Modelo(s) de Vehículo</label>
+                <input
+                  type="text"
+                  id="pModel"
+                  class="modal-input"
+                  placeholder="Ej. X5 Series, 3 Series"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label>Precio Público (MXN)</label>
+                <input
+                  type="number"
+                  id="pRetail"
+                  class="modal-input"
+                  step="0.01"
+                  placeholder="$ 0.00"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label>Stock Inicial Unidades</label>
+                <input
+                  type="number"
+                  id="pStock"
+                  class="modal-input"
+                  placeholder="0"
+                  required
+                />
+              </div>
+            </div>
+
+            <div>
+              <div class="input-group">
+                <label>Nombre Comercial del Producto</label>
+                <input type="text" id="pName" class="modal-input" required />
+              </div>
+              <div class="input-group">
+                <label>Marca Fabricante</label>
+                <input
+                  type="text"
+                  id="pBrand"
+                  class="modal-input"
+                  placeholder="Ej. Bosch, OEM"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label>Compatibilidad General / Notas</label>
+                <input
+                  type="text"
+                  id="pComp"
+                  class="modal-input"
+                  placeholder="Años 2018-2023"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label>Precio Taller/Mayoreo (MXN)</label>
+                <input
+                  type="number"
+                  id="pWorkshop"
+                  class="modal-input"
+                  step="0.01"
+                  placeholder="$ 0.00"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-actions-centered">
+            <button
+              type="submit"
+              class="btn-premium-gold"
+              style="max-width: 400px"
+            >
+              <i class="fa-solid fa-save"></i> Guardar en Catálogo
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="editModal" class="modal hidden">
+      <div class="modal-content glass-effect" style="max-width: 400px">
+        <span class="close-modal" id="closeEditModal">&times;</span>
+        <h2>Actualizar Inventario</h2>
+        <form id="editForm">
+          <input type="hidden" id="eId" />
+
+          <div class="input-group" style="margin-bottom: 1.5rem">
+            <label>Precio Público (MXN)</label>
+            <input
+              type="number"
+              id="eRetail"
+              class="dark-input"
+              step="0.01"
+              required
+            />
+          </div>
+
+          <div class="input-group" style="margin-bottom: 1.5rem">
+            <label>Precio Taller (MXN)</label>
+            <input
+              type="number"
+              id="eWorkshop"
+              class="dark-input"
+              step="0.01"
+              required
+            />
+          </div>
+
+          <div class="input-group" style="margin-bottom: 1.5rem">
+            <label>Stock Físico Actual</label>
+            <input type="number" id="eStock" class="dark-input" required />
+          </div>
+
+          <button type="submit" class="btn-gold" style="margin-top: 1rem">
+            Guardar Cambios
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/inventory.js"></script>
+  </body>
+</html>
